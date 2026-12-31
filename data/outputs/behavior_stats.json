@@ -1,0 +1,24 @@
+{
+  "seed": 42,
+  "days": 30,
+  "users": 120,
+  "behaviors": 1487,
+  "avg_events_per_user": 12.39,
+  "event_type_distribution": {
+    "EXPOSE": 584,
+    "VIEW": 389,
+    "CLICK": 236,
+    "FAVORITE": 141,
+    "SEARCH": 72,
+    "MESSAGE": 65
+  },
+  "positive_events": 831,
+  "positive_ratio": 0.5588,
+  "distinct_products_covered": 24,
+  "price_sensitivity_distribution": {
+    "medium": 59,
+    "low": 38,
+    "high": 23
+  },
+  "daily_avg_events": 47.97
+}

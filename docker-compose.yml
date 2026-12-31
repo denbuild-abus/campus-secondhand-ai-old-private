@@ -1,0 +1,34 @@
+# 可选：只用 Docker 起一个与本地等价的 MySQL 8 容器（本机开发目前用 C:\tools\mysql-8.0.44-winx64 原生 MySQL，无需 Docker）。
+# 使用方式（在项目根目录）：
+#   docker compose up -d mysql
+# 说明：
+#   1) 容器首次初始化会挂载 sql/init.sql 与 sql/seed.sql（utf8mb4）；
+#   2) 本机 3306 若已被原生 MySQL 占用，请先停掉原生 mysqld 或改下面的 ports 映射；
+#   3) backend 默认连接 127.0.0.1:3306 / root / secondhand_dev_pwd / secondhand_ai，可用环境变量 DB_HOST/DB_PORT/DB_USERNAME/DB_PASSWORD 覆盖。
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: secondhand-mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: ${DB_PASSWORD:-secondhand_dev_pwd}
+      MYSQL_DATABASE: secondhand_ai
+      TZ: Asia/Shanghai
+    command:
+      - --character-set-server=utf8mb4
+      - --collation-server=utf8mb4_unicode_ci
+      - --default-authentication-plugin=mysql_native_password
+    ports:
+      - "${DB_PORT:-3306}:3306"
+    volumes:
+      - secondhand_mysql_data:/var/lib/mysql
+      - ./sql/init.sql:/docker-entrypoint-initdb.d/01_init.sql:ro
+      - ./sql/seed.sql:/docker-entrypoint-initdb.d/02_seed.sql:ro
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "-uroot", "-p${DB_PASSWORD:-secondhand_dev_pwd}"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+volumes:
+  secondhand_mysql_data:

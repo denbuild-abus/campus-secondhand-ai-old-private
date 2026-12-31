@@ -1,0 +1,51 @@
+{
+  "raw_total": 24,
+  "clean_total": 24,
+  "dropped_invalid": 0,
+  "dropped_duplicates": 0,
+  "category_count": 8,
+  "category_distribution": {
+    "数码电子": 7,
+    "图书教材": 4,
+    "服饰鞋包": 4,
+    "生活家居": 3,
+    "运动户外": 2,
+    "美妆个护": 2,
+    "乐器文玩": 1,
+    "其他闲置": 1
+  },
+  "condition_distribution": {
+    "全新": 2,
+    "99新": 2,
+    "95新": 8,
+    "9成新": 10,
+    "8成新及以下": 2
+  },
+  "price_band_distribution": {
+    "50元以下": 6,
+    "50-200元": 7,
+    "200-500元": 4,
+    "500-1500元": 4,
+    "1500元以上": 3
+  },
+  "price": {
+    "min": 19.9,
+    "max": 3299.0,
+    "mean": 570.83,
+    "median": 179.0,
+    "p25": 54.75,
+    "p75": 560.0
+  },
+  "text": {
+    "avg_title_len": 17.29,
+    "avg_desc_len": 43.38,
+    "max_title_len": 26,
+    "max_desc_len": 71
+  },
+  "missing_brand_count": 6,
+  "avg_images_per_product": 1.0,
+  "total_views": 1414,
+  "total_favorites": 150,
+  "total_messages": 3,
+  "source": "C:\\Users\\pc\\Desktop\\毕设实践\\sql\\seed.sql"
+}
